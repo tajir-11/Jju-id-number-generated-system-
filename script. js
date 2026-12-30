@@ -1,0 +1,62 @@
+const form = document.getElementById("idForm");
+const resultBox = document.getElementById("resultBox");
+const generatedIdText = document.getElementById("generatedId");
+const recordsBody = document.getElementById("recordsBody");
+
+// Load saved records from browser localStorage
+let records = JSON.parse(localStorage.getItem("jjuIdRecords")) || [];
+
+function renderRecords() {
+  if (records.length === 0) {
+    recordsBody.innerHTML = `<tr><td colspan="4" class="empty-msg">No ID numbers generated yet.</td></tr>`;
+    return;
+  }
+
+  recordsBody.innerHTML = records
+    .map(
+      (rec, index) => `
+      <tr>
+        <td>${index + 1}</td>
+        <td>${rec.name}</td>
+        <td>${rec.department}</td>
+        <td><strong>${rec.idNumber}</strong></td>
+      </tr>
+    `
+    )
+    .join("");
+}
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const fullName = document.getElementById("fullName").value.trim();
+  const department = document.getElementById("department").value;
+  const year = document.getElementById("year").value;
+
+  if (!fullName || !department || !year) return;
+
+  // Generate unique sequential number starting from 1001
+  const sequenceNumber = 1001 + records.length;
+  const newId = `R/${sequenceNumber}/${year}`;
+
+  const newRecord = {
+    name: fullName,
+    department: department,
+    idNumber: newId
+  };
+
+  records.push(newRecord);
+  localStorage.setItem("jjuIdRecords", JSON.stringify(records));
+
+  // Display generated ID
+  generatedIdText.textContent = newId;
+  resultBox.classList.remove("hidden");
+
+  // Refresh table and reset form
+  renderRecords();
+  form.reset();
+  document.getElementById("year").value = year;
+});
+
+// Display existing records on page load
+renderRecords();

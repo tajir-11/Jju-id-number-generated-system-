@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JJU ID Number Generation System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Jigjiga University (JJU)</h1>
+    <p>Student ID Number Generation System</p>
+  </header>
+
+  <main class="container">
+    <!-- Registration Form -->
+    <section class="card">
+      <h2>Register Student & Generate ID</h2>
+      <form id="idForm">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="e.g., Tajir Abdi" required />
+        </div>
+
+        <div class="form-group">
+          <label for="department">Department</label>
+          <select id="department" required>
+            <option value="">-- Select Department --</option>
+            <option value="CS">Computer Science (CS)</option>
+            <option value="IT">Information Technology (IT)</option>
+            <option value="SE">Software Engineering (SE)</option>
+            <option value="CE">Civil Engineering (CE)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="year">Admission Year (Ethiopian Calendar)</label>
+          <input type="number" id="year" value="17" min="10" max="30" required />
+        </div>
+
+        <button type="submit" class="btn">Generate ID Number</button>
+      </form>
+
+      <div id="resultBox" class="result hidden">
+        <h3>Generated ID Number:</h3>
+        <p id="generatedId" class="id-display"></p>
+      </div>
+    </section>
+
+    <!-- Generated Records Table -->
+    <section class="card">
+      <h2>Generated ID Records</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Full Name</th>
+            <th>Department</th>
+            <th>ID Number</th>
+          </tr>
+        </thead>
+        <tbody id="recordsBody">
+          <tr>
+            <td colspan="4" class="empty-msg">No ID numbers generated yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Jigjiga University | ID Number Generation System Prototype</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
